@@ -1,0 +1,23 @@
+# Data Directory
+
+This project uses the Australian Credit Approval dataset.
+
+## Folders
+
+- `raw/`: place the original Kaggle dataset file here.
+- `processed/`: generated training and testing data from preprocessing.
+- `sample_data/`: small sample file included for repository demonstration.
+
+## Download Instructions
+
+Use the Kaggle dataset page:
+
+https://www.kaggle.com/datasets/bfueojjsjdjsl/australian-credit-approval-data-set
+
+Then place the CSV file in `data/raw/` or run:
+
+```bash
+python -m src.download_data
+```
+
+Large/raw datasets are excluded from git by default. The sample file is included so reviewers can understand the expected structure.

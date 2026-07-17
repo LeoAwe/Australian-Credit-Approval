@@ -1,0 +1,52 @@
+# Project Charter: Australian Credit Approval
+
+## Business Problem
+
+Credit teams need a reliable way to evaluate credit applications consistently and efficiently. This project uses historical application outcomes to build a binary classification model that predicts whether an applicant is likely to be approved.
+
+## Project Objectives
+
+- Inspect and document the dataset quality, target variable, feature types, and limitations.
+- Build a reproducible machine learning pipeline for classification.
+- Train a baseline model and at least one advanced model.
+- Evaluate the models with business-appropriate classification metrics.
+- Translate findings into recommendations for credit risk stakeholders.
+- Package the project into a professional GitHub repository and Streamlit app.
+
+## Stakeholders
+
+| Stakeholder | Why It Matters |
+|---|---|
+| Credit Risk Analysts | Need a consistent decision-support model. |
+| Underwriting Managers | Need faster triage and reduced manual review burden. |
+| Executives | Need improved risk control and business growth. |
+| Applicants | Benefit from faster and more consistent decisions. |
+| Hiring Managers | Can review the portfolio project for technical depth and communication. |
+
+## Success Metrics
+
+- ROC-AUC above 0.90 on the test set.
+- F1 score above 0.80.
+- Clear reproducible code and documentation.
+- Professional app and project structure.
+
+## Expected Business Impact
+
+A well-calibrated approval model can support faster underwriting, reduce inconsistent decisions, improve analyst productivity, and help identify risk signals earlier. The model should support, not replace, human review.
+
+## Technical Architecture
+
+```text
+Raw Data -> EDA -> Preprocessing -> Feature Engineering -> Model Training -> Evaluation -> App / Reports
+```
+
+## End-to-End Workflow
+
+1. Download the dataset from Kaggle or place it in `data/raw/`.
+2. Run data validation and EDA.
+3. Split the dataset into training and testing sets.
+4. Train Logistic Regression, Random Forest, and XGBoost models.
+5. Compare performance metrics.
+6. Save the best model artifact.
+7. Run the Streamlit app for interactive predictions.
+8. Review business recommendations and interview materials.

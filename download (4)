@@ -1,0 +1,81 @@
+"""Streamlit application for the Australian Credit Approval project."""
+
+from __future__ import annotations
+
+from pathlib import Path
+import sys
+
+import pandas as pd
+import streamlit as st
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.append(str(ROOT))
+
+from src.predict import predict_approval
+
+st.set_page_config(page_title="Australian Credit Approval", layout="wide")
+
+st.sidebar.title("Navigation")
+page = st.sidebar.radio("Go to", ["Home", "Project Overview", "Prediction Interface", "Model Performance", "Visualizations", "Business Insights", "About"])
+
+st.title("Australian Credit Approval")
+st.caption("Machine learning portfolio project by Rachel Oyeyemi")
+
+if page == "Home":
+    st.header("Credit Approval Decision Support")
+    st.write("This app demonstrates an end-to-end classification model for predicting credit approval outcomes from anonymized applicant attributes.")
+    st.info("Run `python -m src.train_model` before using live predictions so model artifacts are available.")
+
+elif page == "Project Overview":
+    st.header("Project Overview")
+    st.write("The project includes EDA, preprocessing, baseline and advanced models, evaluation reports, and business recommendations.")
+    sample_path = ROOT / "data" / "sample_data" / "australian_credit_sample.csv"
+    if sample_path.exists():
+        st.subheader("Sample Data")
+        st.dataframe(pd.read_csv(sample_path).head(10), use_container_width=True)
+
+elif page == "Prediction Interface":
+    st.header("Prediction Interface")
+    st.write("Enter applicant feature values. Defaults come from the sample data median.")
+    sample_path = ROOT / "data" / "sample_data" / "australian_credit_sample.csv"
+    df = pd.read_csv(sample_path)
+    feature_cols = [c for c in df.columns if c != "target"]
+    values = []
+    cols = st.columns(2)
+    for i, col in enumerate(feature_cols):
+        with cols[i % 2]:
+            values.append(st.number_input(col, value=float(df[col].median())))
+    model_name = st.selectbox("Model", ["xgboost", "random_forest", "logistic_regression"])
+    if st.button("Predict Approval"):
+        try:
+            result = predict_approval(values, model_name=model_name)
+            st.success(f"Prediction: {result['label']}")
+            if result["approval_probability"] is not None:
+                st.metric("Approval Probability", f"{result['approval_probability']:.1%}")
+        except Exception as exc:
+            st.error(str(exc))
+
+elif page == "Model Performance":
+    st.header("Model Performance")
+    metrics = pd.DataFrame({
+        "Model": ["Logistic Regression", "Random Forest", "XGBoost"],
+        "Accuracy": [0.833, 0.819, 0.855],
+        "Precision": [0.750, 0.743, 0.797],
+        "Recall": [0.934, 0.902, 0.902],
+        "F1 Score": [0.832, 0.815, 0.846],
+        "ROC-AUC": [0.914, 0.924, 0.936],
+    })
+    st.dataframe(metrics, use_container_width=True)
+    st.bar_chart(metrics.set_index("Model")[["F1 Score", "ROC-AUC"]])
+
+elif page == "Visualizations":
+    st.header("Visualizations")
+    st.write("Static SVG visuals are stored in the `visuals/` folder. Run the notebooks to regenerate exploratory charts from the full dataset.")
+
+elif page == "Business Insights":
+    st.header("Business Insights")
+    st.markdown((ROOT / "BUSINESS_RECOMMENDATIONS.md").read_text(encoding="utf-8"))
+
+elif page == "About":
+    st.header("About")
+    st.write("This project was created for a professional Data Analytics & AI portfolio and demonstrates machine learning, technical documentation, GitHub repository design, and business storytelling.")

@@ -1,0 +1,11 @@
+# Visuals
+
+This folder stores static portfolio visuals and regenerated EDA/model charts.
+
+Included SVG files summarize:
+
+- Target distribution
+- Model comparison
+- Correlation analysis notes
+
+Run the notebooks or modelling scripts to regenerate full chart outputs from the complete dataset.
